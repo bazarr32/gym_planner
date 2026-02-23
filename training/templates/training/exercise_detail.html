@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ exercise.name }}</title>
+</head>
+<body>
+
+<h1>{{ exercise.name }}</h1>
+
+<p><strong>Muscle group:</strong> {{ exercise.get_muscle_group_display }}</p>
+
+<p><strong>Difficulty:</strong> {{ exercise.get_difficulty_display }}</p>
+
+{% if exercise.equipment %}
+  <p><strong>Equipment:</strong> {{ exercise.equipment }}</p>
+{% else %}
+  <p><strong>Equipment:</strong> None</p>
+{% endif %}
+
+<p>
+  <a href="{% url 'exercise_edit' exercise.pk %}">Edit</a>
+</p>
+
+<p>
+  <a href="{% url 'exercise_delete' exercise.pk %}">Delete</a>
+</p>
+
+<p>
+  <a href="/exercises/">← Back to exercises</a>
+</p>
+
+</body>
+</html>

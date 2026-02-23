@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit {{ exercise.name }}</title>
+</head>
+<body>
+
+<h1>Edit {{ exercise.name }}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Update</button>
+</form>
+
+<p><a href="{% url 'exercise_detail' exercise.pk %}">Back</a></p>
+
+</body>
+</html>

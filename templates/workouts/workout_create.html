@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Create Workout</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        Title:<br>
+        <input type="text" name="title" required>
+    </p>
+
+    <p>
+        Date:<br>
+        <input type="date" name="date" required>
+    </p>
+
+    <p>
+        Notes:<br>
+        <textarea name="notes"></textarea>
+    </p>
+
+    <button type="submit">Create</button>
+
+</form>
+
+{% endblock %}

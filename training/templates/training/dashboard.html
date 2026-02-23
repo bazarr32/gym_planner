@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+{% if exercises %}
+    <ul>
+        {% for exercise in exercises %}
+            <li>{{ exercise.name }} - {{ exercise.muscle_group }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No exercises yet.</p>
+{% endif %}
+
+{% endblock %}

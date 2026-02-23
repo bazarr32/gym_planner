@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Add Exercise</h1>
+
+<p>Workout: {{ workout.title }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Add Exercise</button>
+</form>
+
+<a href="{% url 'workout_detail' workout.pk %}">Back</a>
+
+{% endblock %}

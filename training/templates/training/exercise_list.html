@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load training_extras %}
+
+{% block content %}
+
+<h2>Exercises</h2>
+
+<p>
+    <a href="{% url 'exercise_create' %}">Add Exercise</a>
+</p>
+
+<ul>
+    {% for ex in exercises %}
+        <li>
+            <a href="{% url 'exercise_detail' ex.pk %}">
+                <strong>{{ ex.name }}</strong>
+            </a>
+            <br>
+            Muscle: {{ ex.muscle_group }} |
+            Difficulty: {{ ex.difficulty }} ({{ ex.difficulty|difficulty_stars }}) |
+            Equipment: {% if ex.equipment %}{{ ex.equipment }}{% else %}-{% endif %}
+        </li>
+        <br>
+    {% empty %}
+        <li>No exercises</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

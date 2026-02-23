@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Exercise</title>
+</head>
+<body>
+
+<h1>Create Exercise</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<p><a href="/exercises/">Back to exercises</a></p>
+
+</body>
+</html>

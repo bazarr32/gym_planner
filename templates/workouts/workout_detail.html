@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ workout.title }}</h1>
+
+<p><strong>Date:</strong> {{ workout.date }}</p>
+
+{% if workout.notes %}
+<p><strong>Notes:</strong> {{ workout.notes }}</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'workout_edit' workout.pk %}">Edit</a> |
+    <a href="{% url 'workout_delete' workout.pk %}">Delete</a> |
+    <a href="{% url 'workout_list' %}">Back</a> |
+    <a href="{% url 'workout_add_exercise' workout.pk %}">Add exercise</a>
+</p>
+
+<h2>Exercises</h2>
+
+{% if workout.workoutexercise_set.all %}
+    <ul>
+        {% for we in workout.workoutexercise_set.all %}
+            <li>
+                {{ we.exercise.name }} — {{ we.sets }}x{{ we.reps }},
+                {{ we.weight_kg }} kg, rest {{ we.rest_seconds }}s
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No exercises added yet.</p>
+{% endif %}
+
+{% endblock %}
